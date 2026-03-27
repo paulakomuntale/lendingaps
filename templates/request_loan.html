@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Request a Loan</h2>
+
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="POST" class="form">
+    <div class="form-group">
+        <label>Loan Amount (sats)</label>
+        <input type="number" name="amount" min="{{ config.min_loan }}" max="{{ config.max_loan }}" required>
+        <small>Min: {{ config.min_loan }} sats | Max: {{ config.max_loan }} sats</small>
+    </div>
+    
+    <div class="form-group">
+        <label>Loan Period (days)</label>
+        <input type="number" name="days" min="{{ config.min_days }}" max="{{ config.max_days }}" required>
+        <small>Min: {{ config.min_days }} days | Max: {{ config.max_days }} days</small>
+    </div>
+    
+    <div class="form-group">
+        <label>Purpose</label>
+        <textarea name="purpose" rows="3" required placeholder="What will you use this loan for?"></textarea>
+    </div>
+    
+    <div class="calculator">
+        <h3>Loan Summary</h3>
+        <p>Principal: <span id="principal">0</span> sats</p>
+        <p>Interest (10%): <span id="interest">0</span> sats</p>
+        <p><strong>Total to repay: <span id="total">0</span> sats</strong></p>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Submit Request</button>
+</form>
+
+<script>
+const amountInput = document.querySelector('input[name="amount"]');
+const daysInput = document.querySelector('input[name="days"]');
+const principalSpan = document.getElementById('principal');
+const interestSpan = document.getElementById('interest');
+const totalSpan = document.getElementById('total');
+
+function updateCalculator() {
+    const amount = parseInt(amountInput.value) || 0;
+    const interest = amount * 0.10;
+    const total = amount + interest;
+    
+    principalSpan.textContent = amount.toLocaleString();
+    interestSpan.textContent = Math.round(interest).toLocaleString();
+    totalSpan.textContent = Math.round(total).toLocaleString();
+}
+
+amountInput.addEventListener('input', updateCalculator);
+daysInput.addEventListener('input', updateCalculator);
+updateCalculator();
+</script>
+{% endblock %}

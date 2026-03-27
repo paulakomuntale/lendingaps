@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Browse Loans</h2>
+
+{% if pending_loans %}
+    {% for loan in pending_loans %}
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; margin-top: 10px; background: #f8f9fa; border-radius: 8px;">
+        <div>
+            <strong>{{ loan.borrower_name }}</strong><br>
+            <small>{{ loan.purpose }}</small>
+        </div>
+        <div style="text-align: right;">
+            <div><strong>{{ "{:,}".format(loan.amount_sats) }} sats</strong></div>
+            <div><small>{{ loan.days }} days | {{ "{:,}".format(loan.interest_sats) }} sats interest</small></div>
+            <a href="/lend/{{ loan.id }}" class="btn btn-success" style="margin-top: 5px; display: inline-block; padding: 5px 15px; font-size: 12px;">Fund Loan</a>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>No pending loans available at the moment.</p>
+{% endif %}
+{% endblock %}

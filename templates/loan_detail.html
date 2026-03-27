@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Loan #{{ loan.id }} Details</h2>
+
+<div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+    <p><strong>Borrower:</strong> {{ loan.borrower_name }}</p>
+    <p><strong>Purpose:</strong> {{ loan.purpose }}</p>
+    <p><strong>Amount:</strong> {{ "{:,}".format(loan.amount_sats) }} sats</p>
+    <p><strong>Interest:</strong> {{ "{:,}".format(loan.interest_sats) }} sats</p>
+    <p><strong>Total to Repay:</strong> {{ "{:,}".format(loan.total_payable_sats) }} sats</p>
+    <p><strong>Due Date:</strong> {{ loan.due_date }}</p>
+    <p><strong>Status:</strong> 
+        {% if loan.status == 'pending' %}
+            <span style="color: orange;">⏳ Pending Funding</span>
+        {% elif loan.status == 'funded' %}
+            <span style="color: green;">✅ Funded</span>
+        {% elif loan.status == 'repaid' %}
+            <span style="color: blue;">🎉 Repaid</span>
+        {% elif loan.status == 'overdue' %}
+            <span style="color: red;">⚠️ Overdue</span>
+        {% else %}
+            {{ loan.status }}
+        {% endif %}
+    </p>
+    <p><strong>Repaid:</strong> {{ "{:,}".format(total_repaid) }} sats</p>
+</div>
+
+{% if loan.borrower_id == user.id and loan.status == 'funded' %}
+    <a href="/repay/{{ loan.id }}" class="btn" style="background: #27ae60;">Make Repayment</a>
+{% endif %}
+
+{% if loan.status == 'pending' and user.id != loan.borrower_id %}
+    <a href="/lend/{{ loan.id }}" class="btn" style="background: #f39c12;">Fund This Loan</a>
+{% endif %}
+
+<a href="/my_loans" class="btn" style="background: #95a5a6;">← Back to My Loans</a>
+{% endblock %}

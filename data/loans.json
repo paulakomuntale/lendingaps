@@ -1,0 +1,36 @@
+[
+  {
+    "id": 1,
+    "created_at": 1774551953,
+    "status": "funded",
+    "borrower_id": "paulakomuntale@gmail.com",
+    "borrower_name": "Komuntale Paula",
+    "amount_sats": 10000,
+    "interest_sats": 1000.0,
+    "total_payable_sats": 11000.0,
+    "days": 12,
+    "purpose": "business",
+    "due_date": 1775588753,
+    "lender_id": "paulakomuntale@gmail.com",
+    "lender_name": "Komuntale Paula",
+    "funding_tx": "746573745f68617368",
+    "funded_at": 1774552766
+  },
+  {
+    "id": 2,
+    "created_at": 1774593087,
+    "status": "funded",
+    "borrower_id": "paulakomuntale@gmail.com",
+    "borrower_name": "Komuntale Paula",
+    "amount_sats": 10000,
+    "interest_sats": 1000.0,
+    "total_payable_sats": 11000.0,
+    "days": 7,
+    "purpose": "food",
+    "due_date": 1775197887,
+    "lender_id": "paulakomuntale@gmail.com",
+    "lender_name": "Komuntale Paula",
+    "funding_tx": "746573745f68617368",
+    "funded_at": 1774593104
+  }
+]

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>⚡ Lightning Micro-Lend</h1>
+    <p>Borrow small amounts of sats instantly. Lend and earn interest. Build reputation.</p>
+    
+    {% if user %}
+    <div class="welcome">
+        <h2>Welcome, {{ user.name }}!</h2>
+        <div style="display: flex; gap: 20px; margin-top: 20px;">
+            <div class="stat">
+                <strong>Reputation</strong><br>
+                <span style="font-size: 24px; color: #f7931a;">{{ user.reputation }}/100</span>
+            </div>
+            <div class="stat">
+                <strong>Total Borrowed</strong><br>
+                <span style="font-size: 24px;">{{ "{:,}".format(user.total_borrowed) }} sats</span>
+            </div>
+            <div class="stat">
+                <strong>Active Loans</strong><br>
+                <span style="font-size: 24px;">{{ user.active_loans }}</span>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin: 40px 0;">
+    <div class="card" style="padding: 20px; background: #f8f9fa; border-radius: 12px;">
+        <h3>📝 Need a loan?</h3>
+        <p>Get instant liquidity for your business</p>
+        <ul style="margin: 15px 0; padding-left: 20px;">
+            <li>Loans from {{ "{:,}".format(config.min_loan) }} to {{ "{:,}".format(config.max_loan) }} sats</li>
+            <li>{{ config.min_days }}-{{ config.max_days }} day terms</li>
+            <li>{{ config.interest_rate }}% fixed interest</li>
+            <li>Build reputation with on-time payments</li>
+        </ul>
+        <a href="/request_loan" class="btn btn-primary" style="display: inline-block;">Request Loan →</a>
+    </div>
+    
+    <div class="card" style="padding: 20px; background: #f8f9fa; border-radius: 12px;">
+        <h3>💰 Want to lend?</h3>
+        <p>Earn interest by funding loans</p>
+        <ul style="margin: 15px 0; padding-left: 20px;">
+            <li>Fund loans to borrowers</li>
+            <li>Earn {{ config.interest_rate }}% interest</li>
+            <li>Help businesses grow</li>
+            <li>Diversify your sats</li>
+        </ul>
+        <a href="/loans" class="btn btn-success" style="display: inline-block;">Browse Loans →</a>
+    </div>
+</div>
+
+<div class="stats-section">
+    <h2>Platform Stats</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-top: 20px;">
+        <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 12px;">
+            <div style="font-size: 32px; font-weight: bold; color: #f7931a;">{{ summary.total_loans }}</div>
+            <div>Total Loans</div>
+        </div>
+        <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 12px;">
+            <div style="font-size: 32px; font-weight: bold; color: #f7931a;">{{ "{:,}".format(summary.total_amount) }}</div>
+            <div>Total Volume (sats)</div>
+        </div>
+        <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 12px;">
+            <div style="font-size: 32px; font-weight: bold; color: #f7931a;">{{ summary.active }}</div>
+            <div>Active Loans</div>
+        </div>
+        <div style="text-align: center; padding: 20px; background: #f8f9fa; border-radius: 12px;">
+            <div style="font-size: 32px; font-weight: bold; color: #f7931a;">{{ summary.repaid }}</div>
+            <div>Repaid Loans</div>
+        </div>
+    </div>
+</div>
+
+{% if pending_loans %}
+<div class="pending-loans" style="margin-top: 40px;">
+    <h2>📋 Pending Loan Requests</h2>
+    {% for loan in pending_loans %}
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 15px; margin-top: 10px; background: #f8f9fa; border-radius: 8px;">
+        <div>
+            <strong>{{ loan.borrower_name }}</strong><br>
+            <small>{{ loan.purpose }}</small>
+        </div>
+        <div style="text-align: right;">
+            <div><strong>{{ "{:,}".format(loan.amount_sats) }} sats</strong></div>
+            <div><small>{{ loan.days }} days | {{ "{:,}".format(loan.interest_sats) }} sats interest</small></div>
+            <a href="/lend/{{ loan.id }}" class="btn btn-success" style="margin-top: 5px; display: inline-block; padding: 5px 15px; font-size: 12px;">Fund Loan</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
